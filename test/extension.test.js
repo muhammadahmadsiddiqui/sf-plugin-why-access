@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { it } from 'node:test';
 import { connect } from '../extension/client.js';
+import { contains } from '../extension/search.js';
 import { apiHost, get } from '../extension/session.js';
 
 const HOST = 'acme--dev.sandbox.lightning.force.com';
@@ -55,4 +56,10 @@ it('uses the newest API version and reads every page', async () => {
   const client = await connect(async (path) => pages[path]);
   assert.deepEqual(await client.query('SELECT Id FROM User'), [1, 2, 3]);
   await assert.rejects(client.query('short'), /Only 1 of 3 rows/);
+});
+
+it('searches for the exact text, including wildcards and quotes', () => {
+  assert.equal(contains('Priya'), "'%Priya%'");
+  assert.equal(contains('john_doe 100%'), "'%john\\_doe 100\\%%'");
+  assert.equal(contains("O'Brien"), "'%O\\'Brien%'");
 });
