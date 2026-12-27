@@ -53,7 +53,7 @@ export const compare = async (
 export const explain = async (client: OrgClient, request: Request): Promise<Report> => {
   if (!isId(request.record)) throw new Error(`"${request.record}" is not a Salesforce record Id.`);
   if (request.field && request.action === 'delete') {
-    throw new Error('A field can be read or edited, not deleted. Use --action read or edit with --field.');
+    throw new Error('A field can be read or edited, not deleted. Choose read or edit.');
   }
   const [user, target] = await Promise.all([findUser(client, request.user), findTarget(client, toId18(request.record))]);
   const field = request.field ? findField(target, request.field) : null;
