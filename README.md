@@ -1,6 +1,6 @@
 # Why Access for Salesforce
 
-**Why can't Priya see this record? Why can Rahul?** Open the record, pick the person, and get the reason and the ways to fix it.
+**Why can't Priya see this record? Mia can!** Open the record, pick the person, and get the reason and the ways to fix it.
 
 A browser extension for Chrome, Edge and Firefox. Nothing to install in your org, and it only reads.
 
@@ -16,7 +16,7 @@ A browser extension for Chrome, Edge and Firefox. Nothing to install in your org
 
 3. Compare with someone who does have access, to see exactly what they have that the first person doesn't.
 
-   ![Comparing Priya with Rahul](docs/compare.png)
+   ![Comparing Priya with Mia](docs/compare.png)
 
 It checks four things in order: is the user active, object permissions, record sharing, and field-level security. For each one it names the source: the profile, permission set, role, public group, queue, manual share or parent record.
 
@@ -35,7 +35,7 @@ Run it as an admin with **View Setup and Configuration** and **View All Data**. 
 
 - It uses the Salesforce session you already have in the browser, and sends it only to your own org.
 - It only sends GET requests, so it can't change anything.
-- There are no analytics and no other servers. Nothing is stored.
+- There are no analytics and no other servers. Nothing is stored. See the [privacy policy](PRIVACY.md).
 - It runs only on `lightning.force.com` pages and `my.salesforce.com`.
 
 ## How far can you trust it?
