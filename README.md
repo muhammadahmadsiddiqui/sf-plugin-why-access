@@ -22,11 +22,19 @@ It checks four things in order: is the user active, object permissions, record s
 
 ## Install
 
-It isn't in the browser stores yet, so you load it yourself:
+It isn't in the browser stores, so you load it yourself. It takes about a minute.
 
-1. [Download the code](https://github.com/muhammadahmadsiddiqui/sf-plugin-why-access/archive/refs/heads/main.zip) and unzip it.
-2. **Chrome or Edge:** open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
-   **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose `extension/manifest.json`. Firefox removes it when you close the browser.
+**Chrome or Edge**
+
+1. Download [why-access-chrome.zip](https://github.com/muhammadahmadsiddiqui/sf-plugin-why-access/releases/latest/download/why-access-chrome.zip) and unzip it. Keep the folder, because the browser runs the extension from there.
+2. Open `chrome://extensions` or `edge://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and choose the unzipped folder.
+4. Reload your Salesforce tab.
+
+**Firefox**
+
+1. Download [why-access-firefox.zip](https://github.com/muhammadahmadsiddiqui/sf-plugin-why-access/releases/latest/download/why-access-firefox.zip).
+2. Open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and choose the zip. Firefox removes it when you close the browser.
 3. Reload your Salesforce tab.
 
 Run it as an admin with **View Setup and Configuration** and **View All Data**. It can't explain records or settings that you can't see yourself.

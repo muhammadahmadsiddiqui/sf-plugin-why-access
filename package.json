@@ -1,7 +1,7 @@
 {
   "name": "sf-plugin-why-access",
-  "version": "0.2.0",
-  "description": "Salesforce CLI plugin that explains why a user can or can't read, edit or delete a record or field, and compares two users. Read-only, nothing to deploy.",
+  "version": "0.2.1",
+  "description": "Explains why a Salesforce user can or can't read, edit or delete a record or field, and compares two users. A browser extension and a Salesforce CLI plugin. Read-only.",
   "author": "Muhammad Ahmad Siddiqui",
   "license": "MIT",
   "type": "module",
