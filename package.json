@@ -1,0 +1,53 @@
+{
+  "name": "sf-plugin-why-access",
+  "version": "0.1.0",
+  "description": "Salesforce CLI plugin that explains why a user can or can't read, edit or delete a record or field, and compares two users. Read-only, nothing to deploy.",
+  "author": "Muhammad Ahmad Siddiqui",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "files": [
+    "/lib",
+    "/bin/run.js",
+    "/oclif.manifest.json"
+  ],
+  "keywords": [
+    "salesforce",
+    "sf-plugin",
+    "sf",
+    "sfdx",
+    "sfdx-plugin",
+    "permissions",
+    "sharing",
+    "record-access",
+    "field-level-security"
+  ],
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "npm run build && node --test \"test/*.test.js\"",
+    "prepack": "npm run build && oclif manifest"
+  },
+  "dependencies": {
+    "@oclif/core": "^5.0.0",
+    "@salesforce/core": "^9.8.3",
+    "@salesforce/sf-plugins-core": "^13.0.15"
+  },
+  "oclif": {
+    "bin": "sf",
+    "commands": "./lib/commands",
+    "topicSeparator": " ",
+    "flexibleTaxonomy": true,
+    "topics": {
+      "why": {
+        "description": "Explain why something is the way it is in an org."
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "oclif": "^6.0.22",
+    "typescript": "^7.1.2"
+  }
+}
