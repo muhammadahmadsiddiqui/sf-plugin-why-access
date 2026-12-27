@@ -44,7 +44,8 @@
     else button.remove();
     if (panel && !id) return close();
     // Lightning changes records without loading a new page
-    if (panel && id !== shown) panel.querySelector('iframe').src = panelUrl();
+    // Using replace keeps the browser's Back button working
+    if (panel && id !== shown) panel.querySelector('iframe').contentWindow.location.replace(panelUrl());
     shown = id;
   };
   refresh();

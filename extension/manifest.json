@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Why Access for Salesforce",
   "short_name": "Why Access",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "See why a user can or can't read, edit or delete a Salesforce record or field, and compare two users. Read-only.",
   "author": "Muhammad Ahmad Siddiqui",
   "homepage_url": "https://github.com/muhammadahmadsiddiqui/sf-plugin-why-access",

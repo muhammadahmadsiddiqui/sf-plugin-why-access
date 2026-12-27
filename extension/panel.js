@@ -1,6 +1,7 @@
 import { connect } from './client.js';
 import { compare, explain } from './engine/engine.js';
 import { quote } from './engine/soql.js';
+import { contains } from './search.js';
 
 const LAYERS = { user: 'User', object: 'Object permission', record: 'Record sharing', field: 'Field-level security' };
 const $ = (id) => document.getElementById(id);
@@ -25,9 +26,8 @@ const showError = (error) => $('result').replaceChildren(el('p', { className: 'e
 
 const findUsers = async (text) => {
   if (!client) throw new Error(problem ?? 'Still connecting to Salesforce. Try again in a moment.');
-  const like = quote(text.replace(/[%_]/g, '')).slice(1, -1);
   return client.query(
-    `SELECT Id, Name, Username, IsActive FROM User WHERE (Name LIKE '%${like}%' OR Username LIKE '%${like}%') AND UserType != 'AutomatedProcess' ORDER BY IsActive DESC, Name LIMIT 8`
+    `SELECT Id, Name, Username, IsActive FROM User WHERE (Name LIKE ${contains(text)} OR Username LIKE ${contains(text)}) AND UserType != 'AutomatedProcess' ORDER BY IsActive DESC, Name LIMIT 8`
   );
 };
 
@@ -83,7 +83,7 @@ const userPicker = (input, list) => {
       try {
         const users = await findUsers(text);
         // Ignore answers to an older search
-        if (current === search) show(users);
+        if (current === search && document.activeElement === input) show(users);
       } catch (error) {
         showError(error);
       }
@@ -106,9 +106,11 @@ const userPicker = (input, list) => {
       if (!text) return undefined;
       if (picked) return picked.Id;
       const users = await findUsers(text);
-      if (users.length === 1) {
-        pick(users[0]);
-        return users[0].Id;
+      const exact = users.filter((user) => user.Username.toLowerCase() === text.toLowerCase());
+      const [match] = exact.length === 1 ? exact : users.length === 1 ? users : [];
+      if (match) {
+        pick(match);
+        return match.Id;
       }
       throw new Error(users.length === 0 ? `No user found for "${text}".` : `Several users match "${text}". Pick one from the list.`);
     },
