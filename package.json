@@ -1,6 +1,6 @@
 {
   "name": "sf-plugin-why-access",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Salesforce CLI plugin that explains why a user can or can't read, edit or delete a record or field, and compares two users. Read-only, nothing to deploy.",
   "author": "Muhammad Ahmad Siddiqui",
   "license": "MIT",
@@ -27,7 +27,8 @@
   "scripts": {
     "build": "tsc -p .",
     "test": "npm run build && node --test \"test/*.test.js\"",
-    "prepack": "npm run build && oclif manifest"
+    "prepack": "npm run build && oclif manifest",
+    "build:extension": "npm run build && node scripts/build-extension.js"
   },
   "dependencies": {
     "@oclif/core": "^5.0.0",
