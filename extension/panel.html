@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Why access?</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <h1>Why access?</h1>
+    <p id="record">Loading the record…</p>
+  </header>
+  <form id="form">
+    <div class="pick">
+      <label for="user">Who</label>
+      <input id="user" placeholder="Name or username" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="user-list" required>
+      <ul id="user-list" role="listbox" hidden></ul>
+    </div>
+    <fieldset>
+      <legend>Wants to</legend>
+      <div class="segments">
+        <label><input type="radio" name="action" value="read" checked><span>Read</span></label>
+        <label><input type="radio" name="action" value="edit"><span>Edit</span></label>
+        <label><input type="radio" name="action" value="delete"><span>Delete</span></label>
+      </div>
+    </fieldset>
+    <div>
+      <label for="field">Field <small>optional</small></label>
+      <input id="field" list="fields" placeholder="API name, such as AnnualRevenue" autocomplete="off">
+      <datalist id="fields"></datalist>
+    </div>
+    <div class="pick">
+      <label for="other">Compare with <small>optional</small></label>
+      <input id="other" placeholder="Someone who has access" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="other-list">
+      <ul id="other-list" role="listbox" hidden></ul>
+    </div>
+    <button type="submit">Explain</button>
+  </form>
+  <main id="result" aria-live="polite"></main>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
